@@ -1,0 +1,17 @@
+{
+  "name": "@instago/mail",
+  "version": "1.0.2",
+  "description": "Module mail",
+  "main": "index.js",
+  "type": "commonjs",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "instago",
+    "mail"
+  ],
+  "files": [
+    "index.js",
+    "ReadMe.MD",
+    "LICENSE"
+  ]
+}
