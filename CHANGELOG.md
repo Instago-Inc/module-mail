@@ -1,3 +1,12 @@
+## v1.0.3 - Mail helper clarity patch
+Patch release that clarifies IMAP/SMTP alias options and locks polling commits while depending on the latest helper modules so attachments stay reliable.
+### Added
+- Documented the IMAP/SMTP alias options and the optional `commit` toggle so integrations can configure comparable env and opts paths.
+### Changed
+- Switched to `b64@latest` and `log@latest` so the mail helper benefits from the newest decoding and logging fixes.
+### Fixed
+- Defaulted the polling `commit` flag to `true` so attachments are always committed even when callers omit the option.
+
 ## v1.0.2 - Mail helper robustness update
 Patch release that hardens Instago mail IMAP polling, SMTP template rendering, and attachment handling to keep messages and attachments reliable.
 ### Added

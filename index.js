@@ -2,8 +2,8 @@
 // Helper for IMAP polling + saving attachments into storage
 
 (function () {
-  const b64 = require('b64@1.0.0');
-  const log = require('log@1.0.0').create('mail');
+  const b64 = require('b64@latest');
+  const log = require('log@latest').create('mail');
 
   function toStringSafe(value) {
     if (value === undefined || value === null) return '';
@@ -349,7 +349,8 @@
       return { mailbox, list: [] };
     }
 
-    const cfg = { server, username, password, ssl, mailbox, search, limit, verifyTLS, debugCurl };
+    const commit = opts && typeof opts.commit === 'boolean' ? !!opts.commit : true;
+    const cfg = { server, username, password, ssl, mailbox, search, limit, verifyTLS, debugCurl, commit };
     const accountLabel = username ? String(username) : 'unknown';
     const mailboxLabel = mailbox || 'INBOX';
     const msgs = await imap.poll(cfg).catch((e) => {

@@ -59,12 +59,12 @@
   <body>
     <main>
       <h1>module/mail - V8 module</h1>
-      <p class="intro">Handle inbound and outbound email in workflows without dealing with protocol details. Use it to poll a mailbox, stash attachments, and send replies in a few calls.</p>
+      <p class="intro">Handle inbound and outbound email for workflows with a focused, reusable helper. It keeps the plumbing out of your steps so you can focus on what happens with each message.</p>
       <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
       <div class="section">
         <h2>Technical reference</h2>
         <h1>module/mail - V8 module</h1>
-<p>Handle inbound and outbound email in workflows without dealing with protocol details. Use it to poll a mailbox, stash attachments, and send replies in a few calls.</p>
+<p>Handle inbound and outbound email for workflows with a focused, reusable helper. It keeps the plumbing out of your steps so you can focus on what happens with each message.</p>
 <p>Learn more at https://instago.ai.</p>
 <h2>Technical reference</h2>
 <p>Exports:</p>
@@ -76,17 +76,19 @@
 </ul>
 <p>Usage:</p>
 <ul>
-<li><code>checkInbox</code> polls IMAP and saves attachments; returns a list of <code>{ uid, filename, contentType, path }</code>.</li>
+<li><code>checkInbox</code> polls IMAP and saves attachments into storage; returns <code>{ uid, filename, contentType, path }[]</code>.</li>
 <li><code>processDocuments</code> saves attachments from an IMAP message list; returns the same attachment shape.</li>
-<li><code>fetchMessages</code> returns normalized message objects with <code>attachments</code>; pass <code>includeAttachmentData: true</code> to include <code>dataBase64</code> per attachment.</li>
+<li><code>fetchMessages</code> returns normalized message objects with <code>attachments</code>; pass <code>includeAttachmentData: true</code> to include <code>dataBase64</code> for each attachment.</li>
 <li><code>send</code> requires <code>opts.to</code> and SMTP credentials; it uses <code>opts.smtp</code> or falls back to SMTP values from <code>env</code>.</li>
-<li><code>send</code> supports templates via <code>opts.template</code> (string module name or object) and <code>opts.templateVars</code> (merged into the template spec).</li>
+<li><code>send</code> supports templates via <code>opts.template</code> (string module name or inline object) and <code>opts.templateVars</code> (merged into <code>template.vars</code>).</li>
 </ul>
 <p>Configuration:</p>
 <ul>
-<li>IMAP (required): <code>imap.server</code>, <code>imap.user</code>, <code>imap.pass</code></li>
-<li>IMAP (optional): <code>imap.mailbox</code> (default <code>INBOX</code>), <code>imap.search</code> (default <code>UNSEEN</code>), <code>imap.limit</code> (default <code>5</code>), <code>imap.verifyTLS</code> (default <code>true</code>), <code>imap.debug</code> (default <code>false</code>)</li>
-<li>SMTP (used by <code>send</code> when <code>opts.smtp</code> is omitted): <code>smtp.url</code> or <code>smtp.server</code>, <code>smtp.port</code>, <code>smtp.user</code>/<code>smtp.username</code>, <code>smtp.pass</code>/<code>smtp.password</code>, <code>smtp.caBundle</code>/<code>smtp.caBundlePath</code>, <code>smtp.verifyTLS</code>/<code>smtpVerifyTLS</code>, <code>smtp.startTLS</code>/<code>smtpStartTLS</code>, <code>smtp.useSSL</code>/<code>smtpUseSSL</code>, <code>smtp.debug</code>/<code>smtpDebug</code>, <code>smtp.mailFrom</code>/<code>mailFrom</code></li>
+<li>IMAP required: <code>imap.server</code>, <code>imap.user</code>, <code>imap.pass</code></li>
+<li>IMAP optional: <code>imap.mailbox</code> (default <code>INBOX</code>), <code>imap.search</code> (default <code>UNSEEN</code>), <code>imap.limit</code> (default <code>5</code>), <code>imap.verifyTLS</code> (default <code>true</code>), <code>imap.debug</code> (default <code>false</code>)</li>
+<li>IMAP aliases (env only): <code>imapServer</code>, <code>imapUser</code>, <code>imapPass</code>, <code>imapSearch</code>, <code>imapLimit</code>, <code>imapVerifyTLS</code>, <code>imapDebug</code>, <code>mailIssueMailbox</code>, <code>mailIssueSearch</code>, <code>mailIssueLimit</code>, <code>mailbox</code></li>
+<li>SMTP (opts or env): <code>smtp.url</code>, <code>smtp.server</code>, <code>smtp.host</code>, <code>smtp.port</code>, <code>smtp.user</code>, <code>smtp.username</code>, <code>smtp.pass</code>, <code>smtp.password</code>, <code>smtp.caBundle</code>, <code>smtp.caBundlePath</code>, <code>smtp.verifyTLS</code>, <code>smtp.startTLS</code>, <code>smtp.useSSL</code>, <code>smtp.debug</code>, <code>debugCurl</code>, <code>smtp.mailFrom</code>, <code>mailFrom</code></li>
+<li>SMTP aliases (opts or env): <code>smtpUrl</code>, <code>smtpURL</code>, <code>smtpServer</code>, <code>smtpHost</code>, <code>smtpPort</code>, <code>smtpUser</code>, <code>smtpUsername</code>, <code>smtpPass</code>, <code>smtpPassword</code>, <code>smtpCaBundle</code>, <code>smtpCaBundlePath</code>, <code>smtpCABundle</code>, <code>smtpCABundlePath</code>, <code>smtpVerifyTLS</code>, <code>smtpStartTLS</code>, <code>smtpUseSSL</code>, <code>smtpDebug</code></li>
 </ul>
 <p>Examples:</p>
 <pre class="code"><code>
@@ -116,7 +118,21 @@ await mail.send({
       </div>
       <div class="section">
   <h2>Changelog</h2>
-  <h2>v1.0.1 - Mail module patch release</h2>
+  <h2>v1.0.2 - Mail helper robustness update</h2>
+<p>Patch release that hardens Instago mail IMAP polling, SMTP template rendering, and attachment handling to keep messages and attachments reliable.</p>
+<h3>Added</h3>
+<ul>
+<li>Added structured rendering of inline or module-based templates so SMTP payloads carry canonical text, HTML, and sender data.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Normalized fetched message bodies and attachments via decoding helpers before storage logging to keep data readable.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Guarded <code>pollMailbox</code>, <code>checkInbox</code>, and <code>send</code> with clearer credential checks and error logs when IMAP/SMTP configs are missing.</li>
+</ul>
+<h2>v1.0.1 - Mail module patch release</h2>
 <p>Patch release for the Instago mail module with version metadata updates and release keywords.</p>
 <h3>Changed</h3>
 <ul>

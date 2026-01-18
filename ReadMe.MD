@@ -1,6 +1,6 @@
 # module/mail - V8 module
 
-Handle inbound and outbound email in workflows without dealing with protocol details. Use it to poll a mailbox, stash attachments, and send replies in a few calls.
+Handle inbound and outbound email for workflows with a focused, reusable helper. It keeps the plumbing out of your steps so you can focus on what happens with each message.
 
 Learn more at https://instago.ai.
 
@@ -13,16 +13,18 @@ Exports:
 - `send(opts)`
 
 Usage:
-- `checkInbox` polls IMAP and saves attachments; returns a list of `{ uid, filename, contentType, path }`.
+- `checkInbox` polls IMAP and saves attachments into storage; returns `{ uid, filename, contentType, path }[]`.
 - `processDocuments` saves attachments from an IMAP message list; returns the same attachment shape.
-- `fetchMessages` returns normalized message objects with `attachments`; pass `includeAttachmentData: true` to include `dataBase64` per attachment.
+- `fetchMessages` returns normalized message objects with `attachments`; pass `includeAttachmentData: true` to include `dataBase64` for each attachment.
 - `send` requires `opts.to` and SMTP credentials; it uses `opts.smtp` or falls back to SMTP values from `env`.
-- `send` supports templates via `opts.template` (string module name or object) and `opts.templateVars` (merged into the template spec).
+- `send` supports templates via `opts.template` (string module name or inline object) and `opts.templateVars` (merged into `template.vars`).
 
 Configuration:
-- IMAP (required): `imap.server`, `imap.user`, `imap.pass`
-- IMAP (optional): `imap.mailbox` (default `INBOX`), `imap.search` (default `UNSEEN`), `imap.limit` (default `5`), `imap.verifyTLS` (default `true`), `imap.debug` (default `false`)
-- SMTP (used by `send` when `opts.smtp` is omitted): `smtp.url` or `smtp.server`, `smtp.port`, `smtp.user`/`smtp.username`, `smtp.pass`/`smtp.password`, `smtp.caBundle`/`smtp.caBundlePath`, `smtp.verifyTLS`/`smtpVerifyTLS`, `smtp.startTLS`/`smtpStartTLS`, `smtp.useSSL`/`smtpUseSSL`, `smtp.debug`/`smtpDebug`, `smtp.mailFrom`/`mailFrom`
+- IMAP required: `imap.server`, `imap.user`, `imap.pass`
+- IMAP optional: `imap.mailbox` (default `INBOX`), `imap.search` (default `UNSEEN`), `imap.limit` (default `5`), `imap.verifyTLS` (default `true`), `imap.debug` (default `false`)
+- IMAP aliases (env only): `imapServer`, `imapUser`, `imapPass`, `imapSearch`, `imapLimit`, `imapVerifyTLS`, `imapDebug`, `mailIssueMailbox`, `mailIssueSearch`, `mailIssueLimit`, `mailbox`
+- SMTP (opts or env): `smtp.url`, `smtp.server`, `smtp.host`, `smtp.port`, `smtp.user`, `smtp.username`, `smtp.pass`, `smtp.password`, `smtp.caBundle`, `smtp.caBundlePath`, `smtp.verifyTLS`, `smtp.startTLS`, `smtp.useSSL`, `smtp.debug`, `debugCurl`, `smtp.mailFrom`, `mailFrom`
+- SMTP aliases (opts or env): `smtpUrl`, `smtpURL`, `smtpServer`, `smtpHost`, `smtpPort`, `smtpUser`, `smtpUsername`, `smtpPass`, `smtpPassword`, `smtpCaBundle`, `smtpCaBundlePath`, `smtpCABundle`, `smtpCABundlePath`, `smtpVerifyTLS`, `smtpStartTLS`, `smtpUseSSL`, `smtpDebug`
 
 Examples:
 ```js

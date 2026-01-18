@@ -1,6 +1,6 @@
 {
   "name": "@instago/mail",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Module mail",
   "main": "index.js",
   "type": "commonjs",
